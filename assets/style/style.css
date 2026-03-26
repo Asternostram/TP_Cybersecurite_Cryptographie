@@ -1,0 +1,11 @@
+@font-face {
+    font-family: 'Orbitron';
+    src: url(../fonts/Orbitron/Orbitron-VariableFont_wght.ttf);
+}
+
+*{
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron';
+    text-align: center;
+}
