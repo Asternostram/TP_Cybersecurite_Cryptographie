@@ -7,24 +7,95 @@
     <title>TP cryptographie</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <h1>
-                SLAM Sentinel
-            </h1>
-            <h2>
-                Chiffrage
-            </h2>
-            <h2>
-                Décryptage
-            </h2>
-        </nav>
-
+    <header class="card">
+        <h1>Station de cryptographie</h1>
+        <p>
+            Bienvenue sur le terminal de cryptographie de l'agence.
+            Cet outil vous permet de sécuriser les communications de vos agents… et analyser celles de l'ennemi.
+            Rien de trop sophistiqué, juste ce qu'il faut pour faire le travail sans attirer l'attention.
+        </p>
     </header>
 
-    <h2>Outil interne de communication sécurisée & de déchiffrement</h2>
-    <p>Choisissez une option</p>
-    <a href="">Chiffrage</a>
-    <a href="">Déchiffrage</a>
+    <main>
+        <section class="card">
+            <h2>Accueil</h2>
+                <p>
+                    Ce terminal regroupe deux modules complémentaires.
+                    Le premier permet de chiffrer un message à l'aide d'une méthode simple :
+                    le texte est inversé puis chaque lettre est décalée dans l'alphabet selon une valeur définie.
+                    C'est un gadget expérimental... mais ça fait le travail, et c'est déjà beaucoup...
+                </p>
+
+                <p>
+                    Le second module est dédié à l'analyse de messages chiffrés avec la méthode de César.
+                    Il permet soit d'appliquer un décalage connu, soit de tester automatiquement
+                    l'ensemble des décalages possibles afin d'identifier une version intelligible du message.
+                </p>
+        </section>
+
+        <section id="toolsArea">
+            <article class="card">
+                <h2>Solution de chiffrage maison</h2>
+
+                <form id="homeCipherForm">
+                    <div class="field">
+                        <label for="homeMessage">Message à chiffrer</label>
+                        <textarea id="homeMessage" placeholder="Saisissez votre message"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="homeShift">Décalage</label>
+                        <input type="number" id="homeShift" min="1" max="25" value="3">
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit">Chiffrer</button>
+                        <button type="button" id="resetHome">Vider</button>
+                    </div>
+                </form>
+
+                <div class="card result">
+                    <h3>Résultat</h3>
+                    <p id="homeResult">Aucun résultat pour le moment.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2>Solution de déchiffrement César</h2>
+
+                <form id="caesarForm">
+                    <div class="field">
+                        <label for="caesarMessage">Message à déchiffrer</label>
+                        <textarea id="caesarMessage" placeholder="Saisissez le message chiffré"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="caesarShift">Décalage connu</label>
+                        <input type="number" id="caesarShift" min="1" max="25" value="3">
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit">Décrypter</button>
+                        <button type="button" id="testAllShifts">Tester tous les décalages</button>
+                        <button type="button" id="resetCaesar">Vider</button>
+                    </div>
+                </form>
+
+                <div class="card result">
+                    <h3>Résultat</h3>
+                    <p id="caesarResult">Aucun résultat pour le moment.</p>
+                </div>
+
+                <div class="card result">
+                    <h3>Toutes les possibilités</h3>
+                    <div id="caesarList">
+                        <p>Aucune proposition pour le moment.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="./assets/js/app.js"></script>
 </body>
 </html>

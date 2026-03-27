@@ -1,11 +1,179 @@
+/* ------------------------------------- */
+/* -------------- Général -------------- */
+/* ------------------------------------- */
+
+*{
+    box-sizing: border-box;
+}
+
 @font-face {
     font-family: 'Orbitron';
     src: url(../fonts/Orbitron/Orbitron-VariableFont_wght.ttf);
 }
 
-*{
+body{
     margin: 0;
-    box-sizing: border-box;
+    min-height: 100vh;
+    width: min(1500px, calc(100% - 40px));
+    margin: auto;
+    background-image: url("../img/Cyber_Crypto.png");
+    background-size: cover;
+    background-position: center;
+    color: #d7f8ff;
     font-family: 'Orbitron';
-    text-align: center;
+    position: relative;
+}
+
+p,
+textarea,
+input{
+    line-height: 1.5;
+}
+
+header,
+main{
+    margin: 0 auto;
+    padding-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+header{
+    padding: 40px 0 24px;
+}
+
+header.card{
+    margin-top: 40px;
+}
+
+/* ------------------------------------- */
+/* ------- Cartes & Formulaires -------- */
+/* ------------------------------------- */
+
+.card{
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: rgba(5, 16, 27, 0.9);
+    border: 3px solid rgba(70, 208, 233, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(31, 165, 189, 0.12);
+    animation: boxAppear 0.8s ease;
+}
+
+.card h2,
+.card h3{
+    margin-top: 0;
+    color: #8aefff;
+}
+
+h1{
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
+    color: #9ff7ff;
+    text-shadow: 0 0 10px rgba(80, 236, 255, 0.2);
+}
+
+#toolsArea{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.field{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.field label{
+    margin-bottom: 8px;
+}
+
+.field input[type="number"]{
+    max-width: 180px;
+}
+
+textarea,
+input{
+    border: 1px solid rgba(70, 208, 233, 0.35);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #e7fdff;
+    padding: 12px;
+}
+
+textarea{
+    min-height: 130px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus{
+    outline: 2px solid rgba(88, 239, 255, 0.35);
+    border-color: rgba(88, 239, 255, 0.8);
+}
+
+.actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+button{
+    border: 1px solid rgba(70, 208, 233, 0.45);
+    border-radius: 8px;
+    background-color: rgba(13, 42, 58, 0.95);
+    color: #d7f8ff;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(80, 236, 255, 0.18);
+    background-color: rgba(18, 60, 82, 0.95);
+}
+
+.result{
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 18px;
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.result p{
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+#caesarList p{
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-left: 3px solid rgba(88, 239, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ------------------------------------- */
+/* ------------ Animations ------------- */
+/* ------------------------------------- */
+
+header,
+section{
+    animation: boxAppear 0.8s ease;
+}
+
+@keyframes boxAppear{
+    from{
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
