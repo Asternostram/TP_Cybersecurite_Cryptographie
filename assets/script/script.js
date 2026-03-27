@@ -19,10 +19,8 @@ var resetHomeDecrypt = document.querySelector('#resetHomeDecrypt');
 
 var caesarForm = document.querySelector('#caesarForm');
 var caesarMessage = document.querySelector('#caesarMessage');
-var caesarShift = document.querySelector('#caesarShift');
 var caesarResult = document.querySelector('#caesarResult');
 var caesarList = document.querySelector('#caesarList');
-var testAllShifts = document.querySelector('#testAllShifts');
 var resetCaesar = document.querySelector('#resetCaesar');
 
 /* -------------------------------------- */
@@ -136,27 +134,27 @@ homeCipherForm.addEventListener('submit', function(event){
     b = parseInt(homeB.value);
 
     if(isNaN(a) || isNaN(b)){
-        homeResult.textContent = 'Erreur : les clés doivent être numériques.';
-        homePrivateKey.textContent = 'Aucune clé générée pour le moment.';
+        homeResult.innerHTML = 'Erreur : les clés doivent être numériques.';
+        homePrivateKey.innerHTML = 'Aucune clé générée pour le moment.';
         return;
     }
 
     encryptedMessage = affineEncrypt(text, a, b);
 
     if(encryptedMessage.startsWith('Erreur')){
-        homeResult.textContent = encryptedMessage;
-        homePrivateKey.textContent = 'Aucune clé générée pour le moment.';
+        homeResult.innerHTML = encryptedMessage;
+        homePrivateKey.innerHTML = 'Aucune clé générée pour le moment.';
         return;
     }
 
     decryptKey = generateDecryptKey(a, b);
 
-    homeResult.textContent = encryptedMessage;
-    homePrivateKey.textContent = 'a = ' + decryptKey.a + ' | b = ' + decryptKey.b;
+    homeResult.innerHTML = encryptedMessage;
+    homePrivateKey.innerHTML = 'a = ' + decryptKey.a + ' | b = ' + decryptKey.b;
 });
 
 /* --------------------------------------- */
-/* ------ Fonction de déchiffrement ------ */
+/* ------- Fonction de déchiffrage- ------ */
 /* --------------------------------------- */
 
 function affineDecrypt(text, a, b){
@@ -192,7 +190,7 @@ function affineDecrypt(text, a, b){
 }
 
 /* --------------------------------------- */
-/* ------------ Déchiffrement ------------ */
+/* ------------- Déchiffrage ------------- */
 /* --------------------------------------- */
 
 homeDecryptForm.addEventListener('submit', function(event){
@@ -208,142 +206,11 @@ homeDecryptForm.addEventListener('submit', function(event){
     b = parseInt(homeDecryptB.value);
 
     if(isNaN(a) || isNaN(b)){
-        homeDecryptResult.textContent = 'Erreur : les clés doivent être numériques.';
+        homeDecryptResult.innerHTML = 'Erreur : les clés doivent être numériques.';
         return;
     }
 
     decryptedMessage = affineDecrypt(text, a, b);
 
-    homeDecryptResult.textContent = decryptedMessage;
+    homeDecryptResult.innerHTML = decryptedMessage;
 });
-
-
-
-
-
-// /* ------------------------------------- */
-// /* ------------- Fonctions ------------- */
-// /* ------------------------------------- */
-
-// /* ---- Manipulation String & Char  ---- */
-
-// function charToNumber(char){
-//     // Remarque :  On s'assure que tout le texte soit passé en majuscule car "a" et "A" n'ont pas le même code ASCII 
-//     //             le 65 vient du fait que le code ASCII decimal pour "A" est 65.
-//     return char.toUpperCase().charCodeAt(0) - 65;
-// }
-
-// function numberToChar(num){
-//     return String.fromCharCode(num + 65);
-// }
-
-// function isValidText(text){
-//     // .test renvoie un booléen si le schéma de "text" respecte du début (/^) à la fin ($/) la liste spécifiée en amont du "."
-//     // Ici, il s'agit des lettres "a" à "z" ; "A" à "Z" ainsi que les espaces, tabulations et retours à la ligne
-//     return /^[A-Za-z\s]+$/.test(text);
-// }
-
-// /* ------- Chiffrement message  ------- */
-
-// function affineEncrypt(text, a, b){
-//     var result = '';
-//     var i = 0;
-
-//     if(!isValidText(text)){
-//         return "Erreur : seuls les lettres (A-Z) et les espaces sont autorisés.";
-//     }
-
-//     text = text.toUpperCase();
-
-//     for(i = 0; i < text.length; i++){
-//         var char = text[i];
-
-//         if(char === ' '){
-//             result += ' ';
-//         } else {
-//             var x = charToNumber(char);
-//             var encrypted = (a * x + b) % 26;
-//             result += numberToChar(encrypted);
-//         }
-//     }
-
-//     return result;
-// }
-
-// /* ---- Génération clé déchriffrage  ---- */
-
-// function modInverse(a, m){
-//     var x = 1;
-
-//     for(x = 1; x < m; x++){
-//         if((a * x) % m === 1){
-//             return x;
-//         }
-//     }
-
-//     return null; // pas d'inverse modulaire
-// }
-
-// function generateDecryptKey(a, b){
-//     var aInv = modInverse(a, 26);
-
-//     if(aInv === null){
-//         return null;
-//     }
-
-//     var bInv = (-aInv * b) % 26;
-
-//     if(bInv < 0){
-//         bInv += 26;
-//     }
-
-//     return {
-//         a: aInv,
-//         b: bInv
-//     };
-// }
-
-// /* ------- Déchriffrage message ------- */
-
-// function affineDecrypt(text, a, b){
-//     var result = '';
-//     var i = 0;
-
-//     //validation
-//     if(!isValidText(text)){
-//         return "Erreur : utilisez uniquement des lettres (A-Z) et des espaces.";
-//     }
-
-//     text = text.toUpperCase();
-
-//     // 🔑 calcul de l'inverse de a
-//     var aInv = modInverse(a, 26);
-
-//     if(aInv === null){
-//         return "Erreur : la clé 'a' est invalide (non inversible modulo 26).";
-//     }
-
-//     // 🔁 parcours du texte
-//     for(i = 0; i < text.length; i++){
-//         var char = text[i];
-
-//         // ➜ conserver les espaces
-//         if(char === ' '){
-//             result += ' ';
-//         } else {
-//             var x = charToNumber(char);
-
-//             // Formule de déchiffrement
-//             var decrypted = (aInv * (x - b)) % 26;
-
-//             // Correction des valeurs négatives
-//             if(decrypted < 0){
-//                 decrypted += 26;
-//             }
-
-//             result += numberToChar(decrypted);
-//         }
-//     }
-
-//     return result;
-// }
