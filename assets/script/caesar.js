@@ -57,3 +57,187 @@ caesarForm.addEventListener('submit', function(event){
         caesarList.innerHTML += 'Décalage de '+caesarShift+' : '+decryptedMessage+'<br>';
     };
 });
+
+/* --------------------------------------- */
+/* --------- Fonctions de crible --------- */
+/* --------------------------------------- */
+
+// Paires impossibles
+function hasNoImpossiblePairs(text){
+    var forbiddenPairs = ['ZX','QZ','JQ','WX','KQ','QJ','VQ','ZQ'];
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < forbiddenPairs.length; i++){
+        if(text.includes(forbiddenPairs[i])){
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// Q non suivi de U
+function isQFollowedByU(text){
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        if(text[i] === 'Q'){
+            if(text[i+1] !== 'U'){
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+// Voyelles consécutives
+function hasValidVowelSequence(text){
+    var vowels = 'AEIOUY';
+    var count = 0;
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        var char = text[i];
+
+        if(char === ' ') continue;
+
+        if(vowels.includes(char)){
+            count++;
+            if(count > 3){
+                return false;
+            }
+        } else {
+            count = 0;
+        }
+    }
+
+    return true;
+}
+
+// Consonnes consécutives
+function hasValidConsonantSequence(text){
+    var vowels = 'AEIOUY';
+    var count = 0;
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        var char = text[i];
+
+        if(char === ' ') continue;
+
+        if(!vowels.includes(char)){
+            count++;
+            if(count > 3){
+                return false;
+            }
+        } else {
+            count = 0;
+        }
+    }
+
+    return true;
+}
+
+// Ratio de voyelles
+function hasValidVowelRatio(text){
+    var vowels = 'AEIOUY';
+    var vowelCount = 0;
+    var letterCount = 0;
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        var char = text[i];
+
+        if(char === ' ') continue;
+
+        letterCount++;
+
+        if(vowels.includes(char)){
+            vowelCount++;
+        }
+    }
+
+    if(letterCount === 0){
+        return false;
+    }
+
+    var ratio = vowelCount / letterCount;
+
+    if(ratio < 0.2 || ratio > 0.7){
+        return false;
+    }
+
+    return true;
+}
+
+// Ratio de consonnes
+function hasValidConsonantRatio(text){
+    var vowels = 'AEIOUY';
+    var consonantCount = 0;
+    var letterCount = 0;
+    var i = 0;
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        var char = text[i];
+
+        if(char === ' ') continue;
+
+        letterCount++;
+
+        if(!vowels.includes(char)){
+            consonantCount++;
+        }
+    }
+
+    if(letterCount === 0){
+        return false;
+    }
+
+    var ratio = consonantCount / letterCount;
+
+    if(ratio < 0.3 || ratio > 0.8){
+        return false;
+    }
+
+    return true;
+}
+
+/* --------------------------------------- */
+/* ------ Fonction ULTIME de crible ------ */
+/* --------------------------------------- */
+
+function isPlausible(text){
+    return (
+        hasNoImpossiblePairs(text) &&
+        isQFollowedByU(text) &&
+        hasValidVowelSequence(text) &&
+        hasValidConsonantSequence(text) &&
+        hasValidVowelRatio(text) &&
+        hasValidConsonantRatio(text)
+    );
+}
+
+/* ---------------------------------------- */
+/* --------- Algorithme de crible --------- */
+/* ---------------------------------------- */
+
+for(caesarShift = 0; caesarShift < 26; caesarShift++){
+    var decrypted = caesarDecrypt(text, caesarShift);
+
+    if(isPlausible(decrypted)){
+        caesarResult.innerHTML += 'Décalage ' + caesarShift + ' : ' + decrypted + '<br>';
+    }
+}
