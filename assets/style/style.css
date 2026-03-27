@@ -14,8 +14,6 @@
 body{
     margin: 0;
     min-height: 100vh;
-    width: min(1500px, calc(100% - 40px));
-    margin: auto;
     background-image: url("../img/Cyber_Crypto.png");
     background-size: cover;
     background-position: center;
@@ -24,14 +22,10 @@ body{
     position: relative;
 }
 
-p,
-textarea,
-input{
-    line-height: 1.5;
-}
 
 header,
 main{
+    width: min(1500px, calc(100% - 40px));
     margin: 0 auto;
     padding-bottom: 40px;
     position: relative;
@@ -40,31 +34,12 @@ main{
 
 header{
     padding: 40px 0 24px;
-}
-
-header.card{
     margin-top: 40px;
 }
 
 /* ------------------------------------- */
 /* ------- Cartes & Formulaires -------- */
 /* ------------------------------------- */
-
-.card{
-    padding: 24px;
-    margin-bottom: 24px;
-    background-color: rgba(5, 16, 27, 0.9);
-    border: 3px solid rgba(70, 208, 233, 0.35);
-    border-radius: 14px;
-    box-shadow: 0 0 18px rgba(31, 165, 189, 0.12);
-    animation: boxAppear 0.8s ease;
-}
-
-.card h2,
-.card h3{
-    margin-top: 0;
-    color: #8aefff;
-}
 
 h1{
     margin-top: 0;
@@ -75,25 +50,10 @@ h1{
     text-shadow: 0 0 10px rgba(80, 236, 255, 0.2);
 }
 
-#toolsArea{
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.field{
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 18px;
-}
-
-.field label{
-    margin-bottom: 8px;
-}
-
-.field input[type="number"]{
-    max-width: 180px;
+p,
+textarea,
+input{
+    line-height: 1.5;
 }
 
 textarea,
@@ -110,6 +70,46 @@ textarea{
     resize: vertical;
 }
 
+.card{
+    padding: 24px;
+    margin-bottom: 24px;
+    background-color: rgba(5, 16, 27, 0.9);
+    border: 3px solid rgba(70, 208, 233, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(31, 165, 189, 0.12);
+}
+
+.card h2,
+.card h3{
+    margin-top: 0;
+    color: #8aefff;
+}
+
+#toolsArea{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+#toolsArea article:last-child{
+    grid-column: 1 / -1; /*= prendre toute la largeur de la grille (de la 1ère à la dernière colonne)*/
+}
+
+.field{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.field label{
+    margin-bottom: 8px;
+}
+
+.field input[type="number"]{
+    max-width: 180px;
+}
+
 textarea:focus,
 input:focus{
     outline: 2px solid rgba(88, 239, 255, 0.35);
@@ -121,6 +121,14 @@ input:focus{
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 18px;
+}
+
+.keyRow{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 button{
@@ -139,19 +147,7 @@ button:hover{
     background-color: rgba(18, 60, 82, 0.95);
 }
 
-.result{
-    margin-top: 16px;
-    margin-bottom: 0;
-    padding: 18px;
-    background-color: rgba(0, 0, 0, 0.16);
-}
-
 .result p{
-    margin-bottom: 0;
-    overflow-wrap:anywhere;
-}
-
-#caesarList p{
     margin-top: 0;
     margin-bottom: 10px;
     padding: 8px 10px;
@@ -163,8 +159,7 @@ button:hover{
 /* ------------ Animations ------------- */
 /* ------------------------------------- */
 
-header,
-section{
+.card{
     animation: boxAppear 0.8s ease;
 }
 

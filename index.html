@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,34 +8,34 @@
 </head>
 <body>
     <header class="card">
-        <h1>Station de cryptographie</h1>
+        <h1>Terminal de cryptographie</h1>
         <p>
             Bienvenue sur le terminal de cryptographie de l'agence.
-            Cet outil vous permet de sécuriser les communications de vos agents… et analyser celles de l'ennemi.
+            Cet outil vous permet de sécuriser les communications de vos agents… et d'analyser celles de l'ennemi.
             Rien de trop sophistiqué, juste ce qu'il faut pour faire le travail sans attirer l'attention.
         </p>
     </header>
 
     <main>
         <section class="card">
-            <h2>Accueil</h2>
+            <h2>Présentation de l'outil</h2>
                 <p>
                     Ce terminal regroupe deux modules complémentaires.
-                    Le premier permet de chiffrer un message à l'aide d'une méthode simple :
-                    le texte est inversé puis chaque lettre est décalée dans l'alphabet selon une valeur définie.
-                    C'est un gadget expérimental... mais ça fait le travail, et c'est déjà beaucoup...
+                    Le premier permet de chiffrer un message à l'aide d'une fonction affine sur l'alphabet :
+                    chaque lettre est transformée à partir de deux paramètres mathématiques, notés a et b.
+                    Le système génère ensuite une clé de déchiffrement distincte, utilisée pour retrouver le message initial.
                 </p>
-
                 <p>
-                    Le second module est dédié à l'analyse de messages chiffrés avec la méthode de César.
-                    Il permet soit d'appliquer un décalage connu, soit de tester automatiquement
-                    l'ensemble des décalages possibles afin d'identifier une version intelligible du message.
+                    Le second module permet d'utiliser cette clé de déchiffrement pour reconstituer un message chiffré.
+                    Le dernier module reste dédié à l'analyse de messages codés avec la méthode de César.
                 </p>
         </section>
 
         <section id="toolsArea">
+
+            <!-- Chiffrement maison -->
             <article class="card">
-                <h2>Solution de chiffrage maison</h2>
+                <h2>Module de chiffrement agent</h2>
 
                 <form id="homeCipherForm">
                     <div class="field">
@@ -43,9 +43,16 @@
                         <textarea id="homeMessage" placeholder="Saisissez votre message"></textarea>
                     </div>
 
-                    <div class="field">
-                        <label for="homeShift">Clé de chiffrement</label>
-                        <input type="number" id="homeShift" min="1" max="25" value="3">
+                    <div class="field keyRow">
+                        <div>
+                            <label for="homeA">Clé publique a</label>
+                            <input type="number" id="homeA" min="1" max="25" value="5">
+                        </div>
+
+                        <div>
+                            <label for="homeB">Clé publique b</label>
+                            <input type="number" id="homeB" min="0" value="3">
+                        </div>
                     </div>
 
                     <div class="actions">
@@ -54,74 +61,87 @@
                     </div>
                 </form>
 
-                <div class="card result">
-                    <h3>Résultat</h3>
+                <div class="result">
+                    <h3>Message chiffré</h3>
                     <p id="homeResult">Aucun résultat pour le moment.</p>
                 </div>
+
+                <div class="result">
+                    <h3>Clé de déchiffrement générée</h3>
+                    <p id="homePrivateKey">Aucune clé générée pour le moment.</p>
+                </div>
             </article>
-            
+
+            <!-- Déchiffrement maison -->
             <article class="card">
                 <h2>Déchiffrement du code agent</h2>
 
                 <form id="homeDecryptForm">
                     <div class="field">
-                        <label for="homeDecryptMessage">Message codé</label>
-                        <textarea id="homeDecryptMessage" placeholder="Saisissez le message codé"></textarea>
+                        <label for="homeDecryptMessage">Message à déchiffrer</label>
+                        <textarea id="homeDecryptMessage" placeholder="Saisissez le message chiffré"></textarea>
                     </div>
 
-                    <div class="field">
-                        <label for="homeDecryptShift">Niveau de décalage</label>
-                        <input type="number" id="homeDecryptShift" min="1" max="25" value="3">
+                    <div class="field keyRow">
+                        <div>
+                            <label for="homeDecryptA">Clé privée a</label>
+                            <input type="number" id="homeDecryptA" min="1" max="25" value="3">
+                        </div>
+
+                        <div>
+                            <label for="homeDecryptB">Clé privée b</label>
+                            <input type="number" id="homeDecryptB" min="0" value="3">
+                        </div>
                     </div>
 
                     <div class="actions">
-                        <button type="submit">Lancer le déchiffrement</button>
+                        <button type="submit">Déchiffrer</button>
                         <button type="button" id="resetHomeDecrypt">Effacer</button>
                     </div>
                 </form>
 
-                <div class="card result">
-                    <h3>Résultat</h3>
+                <div class="result">
+                    <h3>Message déchiffré</h3>
                     <p id="homeDecryptResult">Aucun résultat pour le moment.</p>
                 </div>
             </article>
-        </section>
 
+            <!-- Déchiffrement César -->
             <article class="card">
-                <h2>Solution de déchiffrement César</h2>
-
+                <h2>Déchiffrement César</h2>
+    
                 <form id="caesarForm">
                     <div class="field">
                         <label for="caesarMessage">Message à déchiffrer</label>
                         <textarea id="caesarMessage" placeholder="Saisissez le message chiffré"></textarea>
                     </div>
-
+    
                     <div class="field">
-                        <label for="caesarShift">Tentative Décalage</label>
+                        <label for="caesarShift">Décalage testé</label>
                         <input type="number" id="caesarShift" min="1" max="25" value="3">
                     </div>
-
+    
                     <div class="actions">
                         <button type="submit">Décrypter</button>
                         <button type="button" id="testAllShifts">Tester tous les décalages</button>
-                        <button type="button" id="resetCaesar">Vider</button>
+                        <button type="button" id="resetCaesar">Effacer</button>
                     </div>
                 </form>
-
-                <div class="card result">
+    
+                <div class="result">
                     <h3>Résultat</h3>
                     <p id="caesarResult">Aucun résultat pour le moment.</p>
                 </div>
-
-                <div class="card result">
+    
+                <div class="result">
                     <h3>Toutes les possibilités</h3>
                     <div id="caesarList">
                         <p>Aucune proposition pour le moment.</p>
                     </div>
                 </div>
             </article>
+        </section>
     </main>
-
-    <script src="./assets/js/app.js"></script>
+    <script src="./assets/script/script.js"></script>
 </body>
 </html>
