@@ -1,64 +1,4 @@
 /* --------------------------------------- */
-/* ------- Fonction de déchiffrage- ------ */
-/* --------------------------------------- */
-
-function caesarDecrypt(text, caesarShift){
-    var result = '';
-    var currentChar = '';
-    var value = 0;
-    var decryptedValue = 0;
-    var i = 0;
-
-    if(text.trim() === ''){
-        return 'Erreur : veuillez saisir un message.';
-    }
-
-    if(!isValidText(text)){
-        return 'Erreur : utilisez uniquement des lettres non accentuées et des espaces.';
-    }
-
-    text = text.toUpperCase();
-
-    for(i = 0; i < text.length; i++){
-        currentChar = text[i];
-
-        if(currentChar === ' '){
-            result += ' ';
-        } else {
-            value = charToNumber(currentChar);
-            decryptedValue = (value - caesarShift) % 26;
-            if (decryptedValue<0){
-                decryptedValue += 26;
-            }
-            result += numberToChar(decryptedValue);
-        }
-    }
-
-    return result;
-}
-
-/* --------------------------------------- */
-/* ------------- Déchiffrage ------------- */
-/* --------------------------------------- */
-
-caesarForm.addEventListener('submit', function(event){
-    var caesarShift = 0;
-    var decryptedMessage = '';
-    var text = '';
-    
-    event.preventDefault();
-
-    caesarList.innerHTML = '';
-
-    for(caesarShift = 0; caesarShift < 26; caesarShift++){
-        text = caesarMessage.value;
-        decryptedMessage = caesarDecrypt(text, caesarShift);
-
-        caesarList.innerHTML += 'Décalage de '+caesarShift+' : '+decryptedMessage+'<br>';
-    };
-});
-
-/* --------------------------------------- */
 /* --------- Fonctions de crible --------- */
 /* --------------------------------------- */
 
@@ -106,7 +46,9 @@ function hasValidVowelSequence(text){
     for(i = 0; i < text.length; i++){
         var char = text[i];
 
-        if(char === ' ') continue;
+        if(char === ' '){
+            count = 0;
+        };
 
         if(vowels.includes(char)){
             count++;
@@ -132,7 +74,9 @@ function hasValidConsonantSequence(text){
     for(i = 0; i < text.length; i++){
         var char = text[i];
 
-        if(char === ' ') continue;
+        if(char === ' '){
+            count = 0;
+        };
 
         if(!vowels.includes(char)){
             count++;
@@ -230,14 +174,65 @@ function isPlausible(text){
     );
 }
 
-/* ---------------------------------------- */
-/* --------- Algorithme de crible --------- */
-/* ---------------------------------------- */
+/* --------------------------------------- */
+/* ------- Fonction de déchiffrage- ------ */
+/* --------------------------------------- */
 
-for(caesarShift = 0; caesarShift < 26; caesarShift++){
-    var decrypted = caesarDecrypt(text, caesarShift);
+function caesarDecrypt(text, caesarShift){
+    var result = '';
+    var currentChar = '';
+    var value = 0;
+    var decryptedValue = 0;
+    var i = 0;
 
-    if(isPlausible(decrypted)){
-        caesarResult.innerHTML += 'Décalage ' + caesarShift + ' : ' + decrypted + '<br>';
+    if(text.trim() === ''){
+        return 'Erreur : veuillez saisir un message.';
     }
+
+    if(!isValidText(text)){
+        return 'Erreur : utilisez uniquement des lettres non accentuées et des espaces.';
+    }
+
+    text = text.toUpperCase();
+
+    for(i = 0; i < text.length; i++){
+        currentChar = text[i];
+
+        if(currentChar === ' '){
+            result += ' ';
+        } else {
+            value = charToNumber(currentChar);
+            decryptedValue = (value - caesarShift) % 26;
+            if (decryptedValue<0){
+                decryptedValue += 26;
+            }
+            result += numberToChar(decryptedValue);
+        }
+    }
+
+    return result;
 }
+
+/* --------------------------------------- */
+/* ------------- Déchiffrage ------------- */
+/* --------------------------------------- */
+
+caesarForm.addEventListener('submit', function(event){
+    var caesarShift = 0;
+    var decryptedMessage = '';
+    var text = '';
+    caesarResult.innerHTML = 'Aucun résultat pour le moment.';
+    
+    event.preventDefault();
+    
+    caesarList.innerHTML = '';
+    
+    for(caesarShift = 0; caesarShift < 26; caesarShift++){
+        text = caesarMessage.value;
+        decryptedMessage = caesarDecrypt(text, caesarShift);
+        if (isPlausible(decryptedMessage)){
+            caesarResult.innerHTML = caesarShift+' est le décalage le plus probable :<br>\"'+decryptedMessage+'\"';
+        };
+        caesarList.innerHTML += 'Décalage de '+caesarShift+' : '+decryptedMessage+'<br>';
+    };
+});
