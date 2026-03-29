@@ -80,7 +80,7 @@ function hasValidConsonantSequence(text){
 
         if(!vowels.includes(char)){
             count++;
-            if(count > 3){
+            if(count > 4){
                 return false;
             }
         } else {
@@ -230,9 +230,13 @@ caesarForm.addEventListener('submit', function(event){
     for(caesarShift = 0; caesarShift < 26; caesarShift++){
         text = caesarMessage.value;
         decryptedMessage = caesarDecrypt(text, caesarShift);
+
+        // Affichage liste criblée
         if (isPlausible(decryptedMessage)){
-            caesarResult.innerHTML = caesarShift+' est le décalage le plus probable :<br>\"'+decryptedMessage+'\"';
+            caesarResult.innerHTML = caesarShift+' est le décalage le plus probable :\"'+decryptedMessage+'\"';
         };
+
+        // Affichage liste entière
         caesarList.innerHTML += 'Décalage de '+caesarShift+' : '+decryptedMessage+'<br>';
     };
 });

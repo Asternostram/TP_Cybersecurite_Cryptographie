@@ -44,7 +44,7 @@ header{
 h1{
     margin-top: 0;
     margin-bottom: 16px;
-    /* Nouvelle découverte pour responsive font-size */
+    /* Nouvelle découverte pour responsive font-size : clamp */
     font-size: clamp(2rem, 3.2vw, 3.2rem);
     color: #9ff7ff;
     text-shadow: 0 0 10px rgba(80, 236, 255, 0.2);
@@ -70,30 +70,38 @@ textarea{
     resize: vertical;
 }
 
-.card{
-    padding: 24px;
-    margin-bottom: 24px;
-    background-color: rgba(5, 16, 27, 0.9);
-    border: 3px solid rgba(70, 208, 233, 0.35);
-    border-radius: 14px;
-    box-shadow: 0 0 18px rgba(31, 165, 189, 0.12);
-}
-
 .card h2,
 .card h3{
     margin-top: 0;
     color: #8aefff;
 }
 
-#toolsArea{
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+header.card,
+main section:first-child{
     margin-bottom: 24px;
 }
 
-#toolsArea article:last-child{
-    grid-column: 1 / -1; /*= prendre toute la largeur de la grille (de la 1ère à la dernière colonne)*/
+#toolsArea{
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    gap: 24px;
+}
+
+#toolsArea .card{
+    width : calc(50% - 12px);
+}
+
+#toolsArea .card:last-child{
+    width: 100%;
+}
+
+.card{
+    padding: 24px;
+    background-color: rgba(5, 16, 27, 0.9);
+    border: 3px solid rgba(70, 208, 233, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(31, 165, 189, 0.12);
 }
 
 .field{
@@ -107,7 +115,8 @@ textarea{
 }
 
 .field input[type="number"]{
-    max-width: 180px;
+    width: 100%;
+
 }
 
 textarea:focus,
@@ -128,7 +137,11 @@ input:focus{
     flex-direction: row;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 24px;
+}
+
+.keyRow div{
+    flex: 1;;
 }
 
 button{
@@ -171,5 +184,11 @@ button:hover{
     to{
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 710px){
+    #toolsArea .card{
+        width: 100%;
     }
 }
