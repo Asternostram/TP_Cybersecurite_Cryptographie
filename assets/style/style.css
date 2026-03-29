@@ -190,8 +190,18 @@ button:hover{
     }
 }
 
-@media screen and (max-width: 710px){
+/* -------------------------------------- */
+/* ----- Breackpoints & Responsive ------ */
+/* -------------------------------------- */
+
+@media screen and (max-width: 770px){
     #toolsArea .card{
         width: 100%;
+    }
+}
+
+@media screen and (max-width: 420px){
+    .keyRow div{
+        flex: 0 0 100%;
     }
 }
