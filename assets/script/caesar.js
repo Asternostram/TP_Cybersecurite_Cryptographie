@@ -185,10 +185,6 @@ function caesarDecrypt(text, caesarShift){
     var decryptedValue = 0;
     var i = 0;
 
-    if(text.trim() === ''){
-        return 'Erreur : veuillez saisir un message.';
-    }
-
     if(!isValidText(text)){
         return 'Erreur : utilisez uniquement des lettres non accentuées et des espaces.';
     }
@@ -217,18 +213,23 @@ function caesarDecrypt(text, caesarShift){
 /* ------------- Déchiffrage ------------- */
 /* --------------------------------------- */
 
-caesarForm.addEventListener('submit', function(event){
+caesarForm.addEventListener('submit', (event) => {
     var caesarShift = 0;
     var decryptedMessage = '';
     var text = '';
-    caesarResult.innerHTML = 'Aucun résultat pour le moment.';
+    caesarList.innerHTML = ''; 
     
     event.preventDefault();
     
-    caesarList.innerHTML = '';
-    
     for(caesarShift = 0; caesarShift < 26; caesarShift++){
         text = caesarMessage.value;
+
+        // test input vide
+        if(text.trim() === ''){
+            caesarResult.innerHTML = 'Erreur : veuillez saisir un message.';
+            caesarList.innerHTML = 'Aucune proposition pour le moment.'; 
+            return;
+        }
         decryptedMessage = caesarDecrypt(text, caesarShift);
 
         // Affichage liste criblée

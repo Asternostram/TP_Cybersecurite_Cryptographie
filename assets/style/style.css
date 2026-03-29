@@ -47,7 +47,6 @@ h1{
     /* Nouvelle découverte pour responsive font-size : clamp */
     font-size: clamp(2rem, 3.2vw, 3.2rem);
     color: #9ff7ff;
-    text-shadow: 0 0 10px rgba(80, 236, 255, 0.2);
 }
 
 p,
@@ -112,6 +111,10 @@ main section:first-child{
 
 .field label{
     margin-bottom: 8px;
+}
+
+.field div input{
+    margin-top: 8px;
 }
 
 .field input[type="number"]{

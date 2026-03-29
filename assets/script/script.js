@@ -20,7 +20,7 @@ var resetHomeDecrypt = document.querySelector('#resetHomeDecrypt');
 var caesarForm = document.querySelector('#caesarForm');
 var caesarMessage = document.querySelector('#caesarMessage');
 var caesarResult = document.querySelector('#caesarResult');
-var caesarList = document.querySelector('#caesarList');
+var caesarList = document.querySelector('#caesarList p');
 var resetCaesar = document.querySelector('#resetCaesar');
 
 /* -------------------------------------- */
@@ -213,4 +213,32 @@ homeDecryptForm.addEventListener('submit', function(event){
     decryptedMessage = affineDecrypt(text, a, b);
 
     homeDecryptResult.innerHTML = decryptedMessage;
+});
+
+/* ---------------------------------------- */
+/* ----------- Vider les champs ----------- */
+/* ---------------------------------------- */
+
+// Chiffrement agent
+resetHome.addEventListener('click' ,() => {
+    homeMessage.value = '';
+    homeA.value = '';
+    homeB.value = '';
+    homeResult.innerHTML = 'Aucun résultat pour le moment.';
+    homePrivateKey.innerHTML = 'Aucune clé générée pour le moment.';
+});
+
+// Déchiffrement agent
+resetHomeDecrypt.addEventListener('click' ,() => {
+    homeDecryptMessage.value = '';
+    homeDecryptA.value = '';
+    homeDecryptB.value = '';
+    homeDecryptResult.innerHTML = 'Aucun résultat pour le moment.';
+});
+
+// Décryptage César
+resetCaesar.addEventListener('click' ,() => {
+    caesarMessage.value = '';
+    caesarResult.innerHTML = 'Aucun résultat pour le moment.';
+    caesarList.innerHTML = 'Aucune proposition pour le moment.';
 });

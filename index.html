@@ -46,18 +46,18 @@
                     <div class="field keyRow">
                         <div>
                             <label for="homeA">Clé publique a</label>
-                            <input type="number" id="homeA" min="1" max="25">
+                            <input type="number" id="homeA" placeholder="a impair ≠ 13" min="1" max="25">
                         </div>
 
                         <div>
                             <label for="homeB">Clé publique b</label>
-                            <input type="number" id="homeB" min="0">
+                            <input type="number" id="homeB" placeholder="b entier positif" min="0">
                         </div>
                     </div>
 
                     <div class="actions">
                         <button type="submit">Chiffrer</button>
-                        <button type="button" id="resetHome">Vider</button>
+                        <button type="button" id="resetHome">Effacer</button>
                     </div>
                 </form>
 
@@ -85,12 +85,12 @@
                     <div class="field keyRow">
                         <div>
                             <label for="homeDecryptA">Clé privée a</label>
-                            <input type="number" id="homeDecryptA" min="1" max="25">
+                            <input type="number" id="homeDecryptA" placeholder="a entier impair ≠ 13" min="1" max="25">
                         </div>
 
                         <div>
                             <label for="homeDecryptB">Clé privée b</label>
-                            <input type="number" id="homeDecryptB" min="0">
+                            <input type="number" id="homeDecryptB" placeholder="b entier positif" min="0">
                         </div>
                     </div>
 
